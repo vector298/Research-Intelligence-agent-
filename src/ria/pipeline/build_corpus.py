@@ -30,7 +30,7 @@ def main():
     rows = [openalex.to_fields(w) for w in works]
     official = arxiv.fetch_metadata(sorted({r["arxiv_id"] for r in rows if r["arxiv_id"]}))
     for r in rows:
-        r.update(official.get(r["arxiv_id"], {}))       # arXiv's title and abstract are cleaner
+        r.update(official.get(r["arxiv_id"], {}))       
     good, bad = validate(rows)
     papers = sorted(dedupe(good), key=lambda p: -p.cited_by_count)
 
