@@ -1,4 +1,3 @@
-"""python -m ria.pipeline.build_chunks"""
 import json
 from ria.config import CHUNKS, PDFS
 from ria.processing.chunk import chunk_section

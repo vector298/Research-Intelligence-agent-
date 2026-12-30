@@ -1,4 +1,3 @@
-"""Search OpenAlex for arXiv papers and turn each record into plain fields."""
 import json, re
 import httpx
 from tenacity import retry, retry_if_exception, stop_after_attempt, wait_exponential
@@ -20,7 +19,6 @@ def get_page(client: httpx.Client, params: dict) -> dict:
     return r.json()
 
 def search(phrase: str, years: str, limit: int) -> list[dict]:
-    """Return raw OpenAlex records, most cited first. Every page is cached on disk."""
     folder = RAW / "openalex"
     folder.mkdir(parents=True, exist_ok=True)
     slug = re.sub(r"\W+", "-", f"{phrase} {years}".lower()).strip("-")

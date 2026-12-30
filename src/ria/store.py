@@ -1,4 +1,3 @@
-"""Small helpers to read the files the pipeline writes."""
 import json
 from ria.config import CHUNKS, CORPUS
 from ria.schema.paper import Paper

@@ -1,4 +1,3 @@
-"""One door to any LLM that speaks the OpenAI format: Ollama, Groq and others."""
 from functools import lru_cache
 from openai import OpenAI
 from pydantic import BaseModel
@@ -9,7 +8,6 @@ def client() -> OpenAI:
     return OpenAI(base_url=LLM_BASE_URL, api_key=LLM_API_KEY, timeout=300, max_retries=3)
 
 def chat(system: str, user: str, schema: type[BaseModel] | None = None, max_tokens: int = 700):
-    """Return text, or a filled-in schema object if you pass a Pydantic class."""
     extra = {}
     if schema:
         extra["response_format"] = {"type": "json_schema", "json_schema": {

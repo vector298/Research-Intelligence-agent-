@@ -1,4 +1,3 @@
-"""python -m ria.pipeline.download_pdfs --limit 200"""
 import argparse
 import httpx
 from ria.collectors.arxiv import download_pdf

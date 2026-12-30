@@ -1,4 +1,3 @@
-"""BM25 as sparse vectors. We compute the term weights, Qdrant multiplies in the IDF."""
 import re, zlib
 from collections import Counter
 from qdrant_client import models
@@ -13,7 +12,7 @@ def tokens(text: str) -> list[str]:
     return [t for t in re.findall(r"[a-z0-9]+", text.lower()) if t not in STOP]
 
 def word_id(word: str) -> int:
-    return zlib.crc32(word.encode())        # Python's own hash() changes on every run
+    return zlib.crc32(word.encode())
 
 def doc_vector(text: str, average_length: float) -> models.SparseVector:
     counts = Counter(tokens(text))

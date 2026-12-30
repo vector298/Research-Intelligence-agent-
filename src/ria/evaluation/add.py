@@ -1,11 +1,9 @@
-"""python -m ria.evaluation.add   (add your own test questions; empty question = stop)"""
 import json
 from collections import Counter
 from ria.evaluation.make_questions import FILE
 from ria.store import load_chunks
 
 def papers_with(word: str, chunks: list[dict]) -> list[tuple[str, str]]:
-    """Papers that mention the word, most mentions first. Plain word match, not our search."""
     word = word.lower()
     n = Counter((c["arxiv_id"], c["title"]) for c in chunks if word in (c["title"] + " " + c["text"]).lower())
     return [paper for paper, _ in n.most_common(10)]

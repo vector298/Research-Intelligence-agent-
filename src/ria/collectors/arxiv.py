@@ -1,4 +1,3 @@
-"""Everything that touches arXiv goes through one limiter: 1 request per 3 seconds."""
 import re, time
 import feedparser, httpx
 from tenacity import retry, retry_if_exception, stop_after_attempt, wait_exponential
@@ -21,7 +20,6 @@ def polite_get(client: httpx.Client, url: str, **kw) -> httpx.Response:
         _last = time.monotonic()
 
 def fetch_metadata(ids: list[str]) -> dict[str, dict]:
-    """arXiv's own title and abstract for each ID, 100 IDs per request."""
     folder = RAW / "arxiv"
     folder.mkdir(parents=True, exist_ok=True)
     found = {}
@@ -44,7 +42,7 @@ def download_pdf(client: httpx.Client, arxiv_id: str) -> bool:
     r = polite_get(client, f"https://arxiv.org/pdf/{arxiv_id}")
     if not r.content.startswith(b"%PDF"):
         return False
-    part = target.with_suffix(".part")      # never leave a half-written .pdf behind
+    part = target.with_suffix(".part")
     part.write_bytes(r.content)
     part.rename(target)
     return True

@@ -1,4 +1,3 @@
-"""python -m ria.evaluation.run dense --misses"""
 import argparse, json, time
 from statistics import mean
 from ria.config import ROOT
@@ -36,7 +35,7 @@ def main():
     out = [f"{len(questions)} questions from {a.file}", "",
            "| System | Recall@5 | MRR@10 | Median ms |", "| --- | --- | --- | --- |"]
     for n in a.systems:
-        SYSTEMS[n]("warm up", 1)                        # the first call loads the models
+        SYSTEMS[n]("warm up", 1)
         m = evaluate(SYSTEMS[n], questions, a.misses)
         out.append(f"| {n} | {m['Recall@5']:.3f} | {m['MRR@10']:.3f} | {m['ms']:.0f} |")
     text = "\n".join(out)

@@ -1,5 +1,4 @@
 def papers_in_order(hits: list[dict]) -> list[str]:
-    """Several chunks can come from one paper. Count each paper once, at its best rank."""
     return list(dict.fromkeys(h["arxiv_id"] for h in hits))
 
 def recall_at(k: int, hits: list[dict], gold: list[str]) -> float:

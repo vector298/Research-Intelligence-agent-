@@ -10,7 +10,6 @@ def keys(p: Paper) -> list[str]:
     return ks + ([f"doi:{p.doi}"] if p.doi else [])
 
 def merge(a: Paper, b: Paper) -> Paper:
-    """Keep the record with more references, then fill its gaps from the other one."""
     best, other = (a, b) if len(a.references) >= len(b.references) else (b, a)
     return best.model_copy(update={
         "openalex_ids": sorted(set(a.openalex_ids + b.openalex_ids)),
@@ -32,7 +31,7 @@ def validate(rows: list[dict]) -> tuple[list[Paper], list[dict]]:
 
 def dedupe(papers: list[Paper]) -> list[Paper]:
     kept: list[Paper] = []
-    where: dict[str, int] = {}              # key -> position in kept
+    where: dict[str, int] = {}
     for p in papers:
         hit = next((where[k] for k in keys(p) if k in where), None)
         if hit is None:

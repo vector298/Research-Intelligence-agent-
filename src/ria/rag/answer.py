@@ -1,4 +1,3 @@
-"""python -m ria.rag.answer "How does DPR choose negative passages?" """
 import re, sys
 from ria.llm import chat
 
@@ -14,7 +13,6 @@ def build_prompt(question: str, chunks: list[dict]) -> str:
     return f"Sources:\n\n{sources}\n\nQuestion: {question}"
 
 def check_citations(text: str, n: int) -> tuple[set[int], set[int]]:
-    """Return (valid, invalid) source numbers used in the answer."""
     used = {int(x) for group in re.findall(r"\[([\d,\s]+)\]", text) for x in re.findall(r"\d+", group)}
     return {u for u in used if 1 <= u <= n}, {u for u in used if not 1 <= u <= n}
 

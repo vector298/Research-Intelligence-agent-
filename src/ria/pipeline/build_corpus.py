@@ -1,4 +1,3 @@
-"""python -m ria.pipeline.build_corpus --limit 700"""
 import argparse, json
 from collections import Counter
 from ria.collectors import arxiv, openalex

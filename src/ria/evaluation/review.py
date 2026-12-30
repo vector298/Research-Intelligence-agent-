@@ -1,4 +1,3 @@
-"""python -m ria.evaluation.review   (y = keep, n = delete, q = stop and carry on later)"""
 import json
 from ria.evaluation.make_questions import FILE
 from ria.store import load_chunks
@@ -17,7 +16,7 @@ def save(rows: list[dict]):
 
 def main():
     rows = [json.loads(line) for line in FILE.read_text(encoding="utf-8").splitlines() if line.strip()]
-    if len(rows) == 35 and not any(r["reviewed"] for r in rows):    # first run only
+    if len(rows) == 35 and not any(r["reviewed"] for r in rows):
         for n, text in REWORD.items():
             rows[n - 1]["question"] = text
         rows = [r for n, r in enumerate(rows, 1) if n not in DELETE]

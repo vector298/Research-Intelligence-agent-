@@ -1,4 +1,3 @@
-"""python -m ria.evaluation.make_questions --n 35   (then review every line by hand)"""
 import argparse, json, random
 from pydantic import BaseModel
 from ria.config import ROOT
@@ -24,10 +23,10 @@ def main():
     for c in load_chunks():
         if len(c["text"].split()) >= 35:
             by_paper.setdefault(c["arxiv_id"], []).append(c)
-    rng = random.Random(7)                              # fixed seed: same papers every time
+    rng = random.Random(7)
     papers = rng.sample(sorted(by_paper), min(a.n, len(by_paper)))
     FILE.parent.mkdir(exist_ok=True)
-    with FILE.open("a", encoding="utf-8") as out:       # appends, so your own questions stay
+    with FILE.open("a", encoding="utf-8") as out:
         for pid in papers:
             c = rng.choice(by_paper[pid])
             d = chat(SYSTEM, f"Title: {c['title']}\nPassage: {c['text']}", schema=Draft)

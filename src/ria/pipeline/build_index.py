@@ -1,4 +1,3 @@
-"""python -m ria.pipeline.build_index"""
 from ria.index.embed import model, passage_text
 from ria.index.qdrant import NAME, client, rebuild
 from ria.store import load_chunks

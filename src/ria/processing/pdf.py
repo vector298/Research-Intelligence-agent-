@@ -1,4 +1,3 @@
-"""PDF -> list of (section name, text). Uses font size and weight to find headings."""
 import re
 from collections import Counter
 from pathlib import Path
@@ -12,7 +11,7 @@ SKIP = ("references", "bibliography", "acknowledg", "contents")
 BOLD = 16                                   
 
 def rows(page):
-    flags = pymupdf.TEXTFLAGS_DICT & ~pymupdf.TEXT_PRESERVE_LIGATURES   # "ﬁ" -> "fi"
+    flags = pymupdf.TEXTFLAGS_DICT & ~pymupdf.TEXT_PRESERVE_LIGATURES
     for block in page.get_text("dict", flags=flags)["blocks"]:
         row, base = [], None
         for line in block.get("lines", []):

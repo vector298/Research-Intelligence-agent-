@@ -6,7 +6,6 @@ from ria.index.embed import passage_text
 from ria.index.qdrant import dense_search
 
 def rrf(ranked_lists: list[list[dict]], k: int = 60) -> list[dict]:
-    """Reciprocal Rank Fusion: score = sum of 1 / (k + rank) over the lists."""
     scores, chunk = {}, {}
     for hits in ranked_lists:
         for rank, h in enumerate(hits, 1):

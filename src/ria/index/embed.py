@@ -9,7 +9,6 @@ def model() -> SentenceTransformer:
     return SentenceTransformer(EMBED_MODEL, device=device)
 
 def passage_text(chunk: dict) -> str:
-    """The title and section travel with the chunk, so 'our method' has a subject."""
     return f"{chunk['title']}. {chunk['section']}. {chunk['text']}"
 
 def embed(texts: list[str], progress: bool = False) -> list[list[float]]:

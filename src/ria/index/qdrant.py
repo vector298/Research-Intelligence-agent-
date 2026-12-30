@@ -11,7 +11,7 @@ def client() -> QdrantClient:
     return QdrantClient(url=QDRANT_URL, timeout=60)
 
 def point_id(chunk_id: str) -> str:
-    return str(uuid.uuid5(uuid.NAMESPACE_URL, chunk_id))     # same chunk, same ID, every run
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, chunk_id))
 
 def rebuild(chunks: list[dict]) -> None:
     c = client()
@@ -28,7 +28,6 @@ def rebuild(chunks: list[dict]) -> None:
                            for x, v in zip(chunks, vectors)], batch_size=256, wait=True)
 
 def only(arxiv_ids: list[str] | None) -> models.Filter | None:
-    """Restrict a search to some papers. Module 4 uses this."""
     if arxiv_ids is None:
         return None
     return models.Filter(must=[models.FieldCondition(key="arxiv_id", match=models.MatchAny(any=arxiv_ids))])
