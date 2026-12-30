@@ -12,11 +12,10 @@ def test_chunks_keep_every_sentence_and_overlap():
     chunks = chunk_section(text, max_words=70, overlap_words=14)
     assert all(f"number {i} " in " ".join(chunks) for i in range(60))
     assert max(len(c.split()) for c in chunks) <= 70
-    assert chunks[1].split(".")[0] in chunks[0]          # the overlap
-
+    assert chunks[1].split(".")[0] in chunks[0]          
 def test_rrf_rewards_agreement():
     fused = rrf([[hit("a:0"), hit("b:0")], [hit("c:0"), hit("b:0")]])
-    assert fused[0]["chunk_id"] == "b:0"                 # second in both beats first in one
+    assert fused[0]["chunk_id"] == "b:0"                 
 
 def test_bm25_repeats_help_less_each_time():
     w = lambda n: dict(zip(*(lambda v: (v.indices, v.values))(doc_vector("rag " * n, 10))))[word_id("rag")]
@@ -25,7 +24,7 @@ def test_bm25_repeats_help_less_each_time():
 
 def test_metrics_on_a_known_ranking():
     hits = [hit("a:0"), hit("a:1"), hit("b:0")]
-    assert reciprocal_rank(hits, ["b"]) == 1 / 2         # a counts once, so b is second
+    assert reciprocal_rank(hits, ["b"]) == 1 / 2         
     assert recall_at(3, hits, ["b", "z"]) == 0.5
 
 def test_made_up_citations_are_caught():
