@@ -3,9 +3,9 @@ import argparse, json, time
 from statistics import mean
 from ria.config import ROOT
 from ria.evaluation.metrics import papers_in_order, recall_at, reciprocal_rank
-from ria.index.qdrant import dense_search
+from ria.retrieval.search import SYSTEMS
 
-SYSTEMS = {"dense": dense_search}
+
 
 def load_questions(file: str) -> list[dict]:
     rows = [json.loads(l) for l in (ROOT / "eval" / file).read_text(encoding="utf-8").splitlines() if l.strip()]

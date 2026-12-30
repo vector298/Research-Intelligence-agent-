@@ -27,8 +27,8 @@ def answer(question: str, search, k: int = 5) -> dict:
     return {"answer": text, "sources": {i: chunks[i - 1] for i in sorted(good)}, "invalid": bad}
 
 if __name__ == "__main__":
-    from ria.index.qdrant import dense_search
-    r = answer(sys.argv[1], dense_search)
+    from ria.retrieval.search import reranked_search
+    r = answer(sys.argv[1], reranked_search)
     print(r["answer"], "\n")
     for i, c in r["sources"].items():
         print(f"[{i}] {c['title']} ({c['year']}), {c['section']}, arXiv:{c['arxiv_id']}")

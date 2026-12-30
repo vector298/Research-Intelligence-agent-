@@ -2,4 +2,4 @@
 
 | System | Recall@5 | MRR@10 | Median ms |
 | --- | --- | --- | --- |
-| dense | 0.526 | 0.506 | 18 |
+| hybrid+rerank | 0.882 | 0.788 | 729 |
