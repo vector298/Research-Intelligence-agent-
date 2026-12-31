@@ -8,3 +8,9 @@ feedparser>=6.0
 pytest>=8.0
 pytest-httpx>=0.30
 ruff>=0.5
+pymupdf
+sentence-transformers
+qdrant-client
+openai
+neo4j
+rapidfuzz

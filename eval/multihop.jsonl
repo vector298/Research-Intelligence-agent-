@@ -1,0 +1,10 @@
+{"question": "Which papers cite the CRAG paper and evaluate on PopQA?", "papers": ["2410.05983", "2410.07176", "2407.08223"], "source": "claude", "reviewed": true}
+{"question": "Which papers cite the CRAG paper and evaluate on HotpotQA?", "papers": ["2411.06037", "2410.05983", "2502.11371", "2407.16833", "2603.08877"], "source": "claude", "reviewed": true}
+{"question": "Which papers cite the HyDE paper and evaluate on BEIR?", "papers": ["2303.07678", "2404.18424", "2212.08841"], "source": "claude", "reviewed": true}
+{"question": "Which papers cite the FLARE paper and evaluate on ASQA?", "papers": ["2310.11511", "2410.07176"], "source": "claude", "reviewed": true}
+{"question": "Which papers cite the ANCE paper and evaluate on TREC-COVID?", "papers": ["2011.01580"], "source": "claude", "reviewed": true}
+{"question": "Which attack methods come from papers that cite the PoisonedRAG paper?", "papers": ["2407.12784", "2406.00083", "2405.20485", "2512.16962", "2406.05087"], "source": "claude", "reviewed": true}
+{"question": "What other methods did the authors of CRAG propose?", "papers": ["2203.08517", "2410.15277"], "source": "claude", "reviewed": true}
+{"question": "What else did the authors of SA-RetRobust work on?", "papers": ["2001.11770", "2112.07708", "2205.12665", "2212.10380"], "source": "claude", "reviewed": true}
+{"question": "Which papers by the authors of DPR are about poisoned or corrupted retrieval?", "papers": ["2310.19156", "2405.15556"], "source": "claude", "reviewed": true}
+{"question": "Which datasets are used in the papers by Tomer Wolfson?", "papers": ["2310.01558", "2001.11770", "2205.12665"], "source": "claude", "reviewed": true}

@@ -2,9 +2,17 @@ import argparse, json, time
 from statistics import mean
 from ria.config import ROOT
 from ria.evaluation.metrics import papers_in_order, recall_at, reciprocal_rank
+from ria.graph.graphrag import graph_facts, graph_search
 from ria.retrieval.search import SYSTEMS
 
+def graphrag(question: str, k: int = 10) -> list[dict]:
+    """GraphRAG search that also shows which pattern Qwen picked."""
+    pattern, rows = graph_facts(question)
+    if k > 1:                                       # stay quiet during the warm-up
+        print(f"[{pattern}, {len(rows)} facts] {question}")
+    return graph_search(question, k, facts=rows)
 
+SYSTEMS = SYSTEMS | {"graphrag": graphrag}
 
 def load_questions(file: str) -> list[dict]:
     rows = [json.loads(l) for l in (ROOT / "eval" / file).read_text(encoding="utf-8").splitlines() if l.strip()]
@@ -35,6 +43,7 @@ def main():
     out = [f"{len(questions)} questions from {a.file}", "",
            "| System | Recall@5 | MRR@10 | Median ms |", "| --- | --- | --- | --- |"]
     for n in a.systems:
+        print(f"\n--- {n} ---")
         SYSTEMS[n]("warm up", 1)
         m = evaluate(SYSTEMS[n], questions, a.misses)
         out.append(f"| {n} | {m['Recall@5']:.3f} | {m['MRR@10']:.3f} | {m['ms']:.0f} |")
