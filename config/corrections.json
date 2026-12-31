@@ -1,0 +1,17 @@
+{
+  "1902.01718": {"BERTserini": "PROPOSES"},
+  "2004.10645": {"SpanSeqGen": "PROPOSES"},
+  "2006.05405": {"HGNN": "PROPOSES"},
+  "2007.01282": {"Fusion-in-Decoder": "PROPOSES"},
+  "2101.06804": {"KATE": "PROPOSES"},
+  "2310.01558": {"SA-RetRobust": "PROPOSES"},
+  "2312.06648": {"Propositionizer": "PROPOSES"},
+  "2402.03367": {"RAG-Fusion": "PROPOSES"},
+  "2406.04744": {"CRAG": null},
+  "2505.10468": {
+    "ReAct loops": "USES",
+    "retrieval-augmented generation (RAG)": "USES",
+    "automation coordination layers": "USES",
+    "causal modeling": "USES"
+  }
+}

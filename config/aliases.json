@@ -1,0 +1,17 @@
+{
+  "nq": "Natural Questions",
+  "wq": "WebQuestions",
+  "tqa": "TriviaQA",
+  "ct": "CuratedTREC",
+  "msmarco": "MS MARCO",
+  "squad 1 1": "SQuAD",
+  "dense passage": "DPR",
+  "dense passage retrieval": "DPR",
+  "okapi bm25": "BM25",
+  "lucene bm25": "BM25",
+  "fid": "Fusion-in-Decoder",
+   "2wiki": "2WikiMultiHopQA",
+  "2wikimqa": "2WikiMultiHopQA",
+  "webq": "WebQuestions"
+  
+}
